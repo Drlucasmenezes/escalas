@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ficha de Avaliação Funcional · Dr. Lucas Menezes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caladea:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bege:#EFE7DA; --bronze:#9A7B4F; --bronze-dark:#6E5636; --bronze-med:#8B6F47;
+    --linha:#C9B79A; --creme:#FBF8F2;
+    --ambar-bg:#FBF3E3; --ambar-borda:#C9A24B;
+    --nota-bg:#EDF1F5; --nota-borda:#34506B;
+    --texto:#3B3229; --suave:#6E6455;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;background:var(--bege);color:var(--texto);
+    font-family:'Carlito','Lato','Calibri',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    font-size:16px;line-height:1.55;padding:20px 14px 50px;}
+  .wrap{max-width:660px;margin:0 auto;}
+  header{text-align:center;margin-bottom:20px;}
+  .logo{width:42px;height:42px;margin:0 auto 10px;display:block;}
+  h1{font-family:'Caladea',Georgia,serif;font-size:1.42rem;font-weight:700;color:var(--bronze-dark);margin:0 0 3px;}
+  .sub{font-size:.76rem;letter-spacing:.11em;text-transform:uppercase;color:var(--bronze-med);margin:0;}
+  .regua{width:48px;height:2px;background:var(--linha);border:0;margin:12px auto 0;}
+  .card{background:var(--creme);border:1px solid var(--linha);border-radius:10px;padding:20px 18px;box-shadow:0 1px 3px rgba(110,86,54,.07);margin-bottom:14px;}
+  .haste{font-family:'Caladea',Georgia,serif;font-size:1.08rem;color:var(--bronze-dark);margin:0 0 4px;font-weight:700;}
+  .ajuda{font-size:.82rem;color:var(--suave);margin:0 0 12px;}
+  label.campo{display:block;font-size:.87rem;color:var(--suave);margin:14px 0 5px;font-weight:700;}
+  label.campo:first-of-type{margin-top:0;}
+  input[type=text],input[type=date]{width:100%;padding:10px 11px;border:1.5px solid var(--linha);border-radius:7px;font-size:1rem;font-family:inherit;background:#fff;color:var(--texto);}
+  .pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;}
+  .pills label{flex:1;min-width:72px;text-align:center;font-size:.88rem;border:1.5px solid var(--linha);border-radius:7px;padding:9px 8px;cursor:pointer;background:#fff;color:var(--suave);transition:all .12s ease;}
+  .pills input{display:none;}
+  .pills label:has(input:checked){background:var(--bronze);border-color:var(--bronze);color:#fff;font-weight:700;}
+
+  /* itens com deslizador */
+  .item{padding:16px 0 10px;border-top:1px solid #E6DCC9;}
+  .item:first-of-type{border-top:0;padding-top:4px;}
+  .linha{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .nome{font-size:1.02rem;font-weight:700;color:var(--texto);}
+  .valor{font-family:'Caladea',Georgia,serif;font-weight:700;font-size:1.15rem;color:#B5A88F;white-space:nowrap;transition:color .12s;}
+  .valor.on{color:var(--bronze-dark);}
+  .valor small{font-size:.8rem;font-weight:400;color:var(--suave);}
+  .dica{font-size:.74rem;color:var(--suave);margin:1px 0 0;}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:6px 0 0;cursor:pointer;--pct:50%;}
+  input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(to right,#C9B79A 0,#C9B79A var(--pct),#E3D8C4 var(--pct),#E3D8C4 100%);}
+  input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#E3D8C4;}
+  input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:#C9B79A;}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:32px;height:26px;border-radius:13px;background:#fff;border:2px solid #B5A88F;margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:border-color .12s;}
+  input[type=range]::-moz-range-thumb{width:28px;height:22px;border-radius:13px;background:#fff;border:2px solid #B5A88F;box-shadow:0 1px 3px rgba(0,0,0,.18);}
+  input[type=range].on{ }
+  input[type=range].on::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--bronze) 0,var(--bronze) var(--pct),#E3D8C4 var(--pct),#E3D8C4 100%);}
+  input[type=range].on::-moz-range-progress{background:var(--bronze);}
+  input[type=range].on::-webkit-slider-thumb{border-color:var(--bronze);}
+  input[type=range].on::-moz-range-thumb{border-color:var(--bronze);}
+  input[type=range]:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:6px;}
+  .ticks{display:flex;justify-content:space-between;padding:0 14px;margin-top:-2px;}
+  .ticks i{width:3px;height:3px;border-radius:50%;background:#C9B79A;display:block;}
+  .extremos{display:flex;justify-content:space-between;font-size:.7rem;color:var(--suave);margin-top:3px;}
+
+  /* comparação com a avaliação anterior */
+  details{margin-top:6px;}
+  summary{cursor:pointer;font-size:.9rem;font-weight:700;color:var(--bronze-dark);padding:6px 0;}
+  .ant{display:grid;grid-template-columns:1fr 74px;gap:6px 12px;align-items:center;margin-top:8px;}
+  .ant span{font-size:.9rem;}
+  .ant input{width:100%;padding:8px 8px;border:1.5px solid var(--linha);border-radius:7px;font-size:1rem;font-family:inherit;background:#fff;text-align:center;}
+
+  .btn{width:100%;font-family:inherit;font-size:1.02rem;font-weight:700;padding:15px 12px;border-radius:8px;border:1.5px solid var(--bronze);background:var(--bronze);color:#fff;cursor:pointer;margin-top:6px;}
+  .btn:active{transform:translateY(1px);}
+  .btn.sec{background:transparent;color:var(--bronze-dark);margin-top:10px;}
+  .copiado{text-align:center;font-size:.85rem;color:var(--bronze-dark);margin-top:9px;min-height:20px;font-weight:700;}
+  .resumo{background:#F4EEE3;border:1px dashed var(--linha);border-radius:8px;padding:14px 16px;margin-top:12px;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.76rem;line-height:1.6;white-space:pre-wrap;color:#4A4034;}
+  .caixa{border-radius:8px;padding:13px 15px;margin:14px 0 0;font-size:.86rem;line-height:1.55;background:var(--ambar-bg);border-left:3px solid var(--ambar-borda);}
+  footer{margin-top:26px;text-align:center;font-size:.74rem;line-height:1.6;color:var(--suave);}
+  @media (max-width:420px){body{font-size:15px;padding:16px 10px 40px;}.card{padding:16px 14px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9A7B4F"/><stop offset="100%" stop-color="#6E5636"/></linearGradient></defs>
+      <g fill="url(#br)">
+        <rect x="24" y="5" width="16" height="16" transform="rotate(45 32 13)"/>
+        <rect x="5" y="24" width="16" height="16" transform="rotate(45 13 32)"/>
+        <rect x="43" y="24" width="16" height="16" transform="rotate(45 51 32)"/>
+        <rect x="24" y="43" width="16" height="16" transform="rotate(45 32 51)"/>
+      </g>
+    </svg>
+    <h1>Ficha de Avaliação Funcional</h1>
+    <p class="sub">Início · 30 · 60 · 90 dias</p>
+    <hr class="regua" />
+  </header>
+
+  <section class="card">
+    <p class="haste">Identificação</p>
+    <label class="campo" for="nome">Nome (opcional)</label>
+    <input type="text" id="nome" autocomplete="off" />
+    <label class="campo" for="data">Data da avaliação</label>
+    <input type="date" id="data" />
+    <label class="campo">Momento do acompanhamento</label>
+    <div class="pills" id="momento">
+      <label><input type="radio" name="mom" value="Início">Início</label>
+      <label><input type="radio" name="mom" value="30 dias">30 dias</label>
+      <label><input type="radio" name="mom" value="60 dias">60 dias</label>
+      <label><input type="radio" name="mom" value="90 dias">90 dias</label>
+      <label><input type="radio" name="mom" value="Outro">Outro</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="haste">Como você está</p>
+    <p class="ajuda">Pense nos <strong>últimos 7 dias</strong>. Deslize de <strong>0 (muito ruim)</strong> a <strong>10 (excelente)</strong>. O número só fica destacado depois que você mexe no deslizador.</p>
+    <div id="itens"></div>
+  </section>
+
+  <section class="card">
+    <p class="haste">Comparar com a avaliação anterior</p>
+    <details>
+      <summary>Preencher notas da avaliação anterior (opcional)</summary>
+      <p class="ajuda" style="margin-top:8px;">Digite as notas de 0 a 10 da avaliação anterior. O resumo mostrará a variação de cada item.</p>
+      <div class="ant" id="anteriores"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <p class="haste">Resumo para o prontuário</p>
+    <div class="resumo" id="resumo"></div>
+    <button class="btn" id="copiar">Copiar avaliação para prontuário</button>
+    <button class="btn sec" id="limpar">Limpar ficha</button>
+    <div class="copiado" id="copiado"></div>
+    <div class="caixa">Instrumento autoral de acompanhamento subjetivo, não é escala psicométrica validada. Complementar com PHQ-9, GAD-7, ISI e outros instrumentos conforme indicação.</div>
+  </section>
+
+  <footer>
+    <p><strong>Dr. Lucas Menezes</strong><br />Médico · Pós-graduado em Psiquiatria · Pós-graduado em TDAH e Autismo · CRM-SP 276349<br />Alma Clinic — Limeira/SP · @drlucasmenezess</p>
+    <p style="font-size:.68rem;color:#8C8272;margin-top:8px;">As respostas não são enviadas nem armazenadas: ficam só nesta tela até você copiar o resumo ou fechar a página.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ITENS = [
+    ['sono','Qualidade do sono','Qualidade do sono'],
+    ['energia','Energia e disposição','Energia e disposição'],
+    ['atencao','Atenção e concentração','Atenção e concentração'],
+    ['memoria','Memória percebida','Memória percebida'],
+    ['emocional','Estabilidade emocional','Estabilidade emocional'],
+    ['intestino','Funcionamento intestinal','Funcionamento intestinal'],
+    ['fisica','Capacidade física','Capacidade física'],
+    ['vida','Qualidade de vida','Qualidade de vida']
+  ];
+  var tocado = {};
+  var $ = function(id){ return document.getElementById(id); };
+
+  // monta os itens
+  var h = '', a = '';
+  ITENS.forEach(function(it){
+    h += '<div class="item">'+
+      '<div class="linha"><label class="nome" for="r_'+it[0]+'">'+it[1]+'</label><span class="valor" id="v_'+it[0]+'">5<small>/10</small></span></div>'+
+      '<input type="range" id="r_'+it[0]+'" min="0" max="10" step="1" value="5" data-k="'+it[0]+'" aria-valuetext="não respondido">'+
+      '<div class="ticks">'+new Array(12).join('<i></i>')+'</div>'+
+      '<div class="extremos"><span>0 · muito ruim</span><span>10 · excelente</span></div>'+
+    '</div>';
+    a += '<span>'+it[1]+'</span><input type="number" inputmode="numeric" min="0" max="10" step="1" id="a_'+it[0]+'" placeholder="—">';
+  });
+  $('itens').innerHTML = h; $('anteriores').innerHTML = a;
+
+  // data de hoje (fuso local)
+  var d = new Date(), pad = function(n){ return (n<10?'0':'')+n; };
+  var hoje = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  $('data').value = hoje;
+
+  function pintaSlider(r){
+    var k = r.dataset.k, v = parseInt(r.value,10);
+    r.style.setProperty('--pct', (v*10)+'%');
+    r.classList.toggle('on', !!tocado[k]);
+    var el = $('v_'+k);
+    el.innerHTML = v+'<small>/10</small>';
+    el.classList.toggle('on', !!tocado[k]);
+    r.setAttribute('aria-valuetext', tocado[k] ? (v+' de 10') : 'não respondido');
+  }
+  function lerAnterior(k){
+    var x = $('a_'+k).value.trim();
+    if (x==='') return null;
+    var n = parseInt(x,10);
+    return (isNaN(n)||n<0||n>10) ? null : n;
+  }
+  function fmt(n){ return (Math.round(n*10)/10).toString().replace('.',','); }
+  function sinal(n){ return (n>0?'+':'')+fmt(n); }
+
+  function textoResumo(){
+    var mom = (document.querySelector('input[name=mom]:checked')||{}).value || 'não informado';
+    var dt = $('data').value ? $('data').value.split('-').reverse().join('/') : '';
+    var t = 'FICHA DE AVALIAÇÃO FUNCIONAL (autoavaliação subjetiva, 0 a 10)\n';
+    if ($('nome').value.trim()) t += 'Paciente: '+$('nome').value.trim()+'\n';
+    t += 'Momento: '+mom+(dt?'  ·  Data: '+dt:'')+'\n';
+    t += 'Período avaliado: últimos 7 dias  ·  0 = muito ruim, 10 = excelente\n\n';
+    var soma=0, n=0, baixos=[], dsoma=0, dn=0;
+    ITENS.forEach(function(it){
+      var k=it[0], r=$('r_'+k), v=parseInt(r.value,10), ant=lerAnterior(k);
+      if (!tocado[k]) { t += it[2]+': não respondido\n'; return; }
+      var lin = it[2]+': '+v+'/10';
+      if (ant!==null){ lin += ' (anterior '+ant+', '+sinal(v-ant)+')'; dsoma += v-ant; dn++; }
+      t += lin+'\n';
+      soma += v; n++;
+      if (v<=4) baixos.push(it[2]+' ('+v+')');
+    });
+    t += '\n';
+    if (n>0){
+      t += 'Média dos itens respondidos: '+fmt(soma/n)+'/10 ('+n+' de '+ITENS.length+')\n';
+      if (dn>0) t += 'Variação média em relação à anterior: '+sinal(dsoma/dn)+' ('+dn+' itens comparados)\n';
+      t += 'Itens com nota até 4: '+(baixos.length?baixos.join('; '):'nenhum')+'\n';
+    } else {
+      t += 'Nenhum item respondido.\n';
+    }
+    t += '\nInstrumento autoral de acompanhamento subjetivo, não validado psicometricamente. Complementar com PHQ-9, GAD-7, ISI e outros instrumentos conforme indicação.';
+    return t;
+  }
+  function atualiza(){ $('resumo').textContent = textoResumo(); }
+
+  $('itens').addEventListener('input', function(ev){
+    var r = ev.target; if (!r.dataset || !r.dataset.k) return;
+    tocado[r.dataset.k] = true; pintaSlider(r); atualiza();
+  });
+  // toque simples sobre o deslizador (sem arrastar) também conta como resposta
+  $('itens').addEventListener('change', function(ev){
+    var r = ev.target; if (!r.dataset || !r.dataset.k) return;
+    tocado[r.dataset.k] = true; pintaSlider(r); atualiza();
+  });
+  ['nome','data','anteriores','momento'].forEach(function(id){
+    $(id).addEventListener('input', atualiza); $(id).addEventListener('change', atualiza);
+  });
+
+  function copiar(){
+    var txt = textoResumo(), aviso = $('copiado');
+    function ok(){ aviso.textContent = 'Copiado. Agora é só colar no prontuário.'; }
+    function falha(){ aviso.textContent = 'Não consegui copiar automaticamente. Selecione o texto acima e copie à mão.'; }
+    if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(ok).catch(falha); return; }
+    try{
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+      var deu = document.execCommand('copy'); document.body.removeChild(ta); deu ? ok() : falha();
+    }catch(e){ falha(); }
+  }
+  $('copiar').addEventListener('click', copiar);
+  $('limpar').addEventListener('click', function(){
+    tocado = {};
+    ITENS.forEach(function(it){ var r=$('r_'+it[0]); r.value=5; pintaSlider(r); $('a_'+it[0]).value=''; });
+    $('nome').value=''; $('data').value=hoje;
+    var m=document.querySelector('input[name=mom]:checked'); if(m) m.checked=false;
+    $('copiado').textContent=''; atualiza();
+  });
+
+  document.querySelectorAll('input[type=range]').forEach(pintaSlider);
+  atualiza();
+})();
+</script>
+</body>
+</html>
