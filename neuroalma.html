@@ -134,6 +134,7 @@ function diffDias(a,b){const pa=a.split('-').map(Number),pb=b.split('-').map(Num
 function diaDeHoje(){const df=diffDias(S.inicio,hojeISO());return df<0?null:Math.min(N,df+1);}
 
 function fase(d){return d<=3?'Base':d<=7?'Constância':'Intensificação';}
+function pagLeitura(d){return d<=3?3:d<=7?4:5;}
 function iso(d){return 30+10*(d-1);}
 function respMin(d){return 1+0.5*(d-1);}
 function fmtResp(d){const m=respMin(d),mm=Math.floor(m),ss=Math.round((m-mm)*60);return mm+' min'+(ss?(' '+ss+' s'):'');}
@@ -159,7 +160,8 @@ function itens(d){
   const r=[
     ['r1','Respiração consciente por '+fmtResp(d)+' ('+tecnicaCurta(d)+')'],
     ['r2','Celular só depois de sair da cama, fazer o isométrico, lavar o rosto e escovar os dentes'],
-    ['r3','Telas desligadas 1 hora antes de deitar, com horário fixo para dormir']
+    ['r3','Telas desligadas 1 hora antes de deitar, com horário fixo para dormir'],
+    ['r4','Leitura do meu livro novo: '+pagLeitura(d)+' páginas, no horário que couber']
   ];
   return {S:s,E:e,R:r};
 }
@@ -196,7 +198,9 @@ function renderDia(){
   if(hoje===null)h+='<div class="hint" style="margin:0 0 8px">O projeto começa em '+S.inicio.split('-').reverse().join('/')+'. Você já pode ver as metas de cada dia.</div>';
   h+='<div class="meta"><div><b>Isométrico ao acordar:</b> prancha e cadeirinha, <b>'+iso(d)+' s</b> cada</div>'
     +'<div><b>Respiração:</b> <b>'+fmtResp(d)+'</b>, '+tecnica(d)+'</div>'
-    +'<div><b>Caminhada:</b> '+(d>=8?40:30)+' min</div></div>';
+    +'<div><b>Caminhada:</b> '+(d>=8?40:30)+' min</div>'
+    +'<div><b>Leitura:</b> '+pagLeitura(d)+' páginas de um livro novo, no horário que couber</div>'
+    +'<div style="font-style:italic;color:var(--bronze-dark);margin-top:6px">Pequenos passos diários sustentam a evolução.</div></div>';
   const nomes={S:'S · Saúde metabólica',E:'E · Estímulo físico',R:'R · Regulação emocional'};
   ['S','E','R'].forEach(e=>{
     const ok=eixoOk(d,e);
@@ -238,7 +242,8 @@ const DICAS={
   e2:'Se o dia aperta, divida a caminhada em duas partes e encaixe uma depois do almoço.',
   r1:'Programe a respiração logo depois do isométrico, sentado, com um cronômetro no celular.',
   r2:'Deixe o celular carregando longe da cama, para só pegá-lo depois da rotina da manhã.',
-  r3:'Coloque um alarme 1 hora antes de deitar para desligar as telas.'
+  r3:'Coloque um alarme 1 hora antes de deitar para desligar as telas.',
+  r4:'Deixe o livro à vista, na mesa de cabeceira ou na bolsa, e leia as páginas do dia em qualquer pausa.'
 };
 const FRASES=[
   'Começar é a parte mais difícil, e você começou.',
@@ -278,7 +283,7 @@ function devolutiva(d){
   }
   // notas
   const n=x.nt,obs=[];
-  if((n.sq!==undefined&&n.sq<=4)||(x.sono!==''&&+x.sono<6))obs.push('Sono curto ou de baixa qualidade. Proteja o horário de deitar hoje, com telas desligadas 1 hora antes e sem cafeína depois das 14h. Dormir melhor puxa energia, humor e foco no dia seguinte.');
+  if((n.sq!==undefined&&n.sq<=4)||(x.sono!==''&&+x.sono<6))obs.push('Sono curto ou de baixa qualidade. Proteja o horário de deitar hoje, com telas desligadas 1 hora antes e sem cafeína depois das 14h. Dormir bem costuma ajudar energia, humor e foco no dia seguinte.');
   if(n.en!==undefined&&n.en<=4)obs.push('Energia baixa hoje. Amanhã, priorize proteína no café da manhã e a caminhada ao ar livre.');
   if(n.fo!==undefined&&n.fo<=4)obs.push('Foco baixo hoje. Tente a caminhada cedo e fique sem tela na primeira hora do dia.');
   if(n.hu!==undefined&&n.hu<=4)obs.push('Humor baixo hoje. Procure uma conversa de qualidade amanhã. Se essa sensação persistir por vários dias, fale com o Dr. Lucas.');
@@ -289,7 +294,7 @@ function devolutiva(d){
   if(obs.length){h+='<p><b>O que o seu dia mostra</b></p><ul>';obs.slice(0,3).forEach(o=>{h+='<li>'+o+'</li>';});h+='</ul>';}
   if([1,5,10].includes(d)&&!(x.bal.peso||x.bal.cintura||x.bal.pa))h+='<p>Hoje é dia de balanço: preencha peso, cintura e pressão arterial acima.</p>';
   if(d<N){
-    h+='<div class="amanha"><b>Amanhã, dia '+(d+1)+(fase(d+1)!==fase(d)?' (começa a fase '+fase(d+1)+')':'')+':</b> isométrico de '+iso(d+1)+' s cada, respiração de '+fmtResp(d+1)+(tecnicaCurta(d+1)!==tecnicaCurta(d)?' com '+tecnicaCurta(d+1):'')+(d+1>=8&&d<8?' e caminhada de 40 min':'')+'.</div>';
+    h+='<div class="amanha"><b>Amanhã, dia '+(d+1)+(fase(d+1)!==fase(d)?' (começa a fase '+fase(d+1)+')':'')+':</b> isométrico de '+iso(d+1)+' s cada, respiração de '+fmtResp(d+1)+(tecnicaCurta(d+1)!==tecnicaCurta(d)?' com '+tecnicaCurta(d+1):'')+(d+1>=8&&d<8?', caminhada de 40 min':'')+' e leitura de '+pagLeitura(d+1)+' páginas.</div>';
   }else{
     h+='<div class="amanha"><b>Fechamento:</b> compare o balanço do dia 10 com o do dia 1 e escolha o que você mantém na sua rotina depois do projeto.</div>';
   }
