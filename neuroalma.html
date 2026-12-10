@@ -71,6 +71,13 @@
   td.c2,td.c1{background:#F6EEDD;}
   td.c0{background:#F3E6E6;color:var(--no);}
   .hint{font-size:12px;color:var(--cinza-claro);margin-top:6px;}
+  .dev{background:var(--cream);border:1.5px solid var(--bronze);border-left:6px solid var(--bronze);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px;}
+  .dev h3{margin:0 0 6px;font-size:15px;color:var(--bronze-dark);font-family:Georgia,'Times New Roman',serif;}
+  .dev p{margin:6px 0;}
+  .dev ul{margin:6px 0 6px 18px;padding:0;}
+  .dev li{margin:5px 0;}
+  .dev .amanha{background:#fff;border:1px dashed var(--bronze);border-radius:9px;padding:9px 12px;margin-top:10px;font-size:13.5px;}
+  .dev .fecho{margin-top:10px;font-style:italic;color:var(--bronze-dark);}
   footer{text-align:center;margin-top:26px;padding-top:16px;border-top:1px solid var(--linha);color:var(--cinza-claro);font-size:11px;line-height:1.6;}
 </style>
 </head>
@@ -167,7 +174,7 @@ function linha(d){
   return 'Dia '+d+' | S '+ok('S')+' E '+ok('E')+' R '+ok('R')+' | Energia '+nt('en')+' Humor '+nt('hu')+' Foco '+nt('fo')+' | Sono '+(x.sono!==''?x.sono:'–')+'h, qualidade '+nt('sq');
 }
 
-let atual=null;
+let atual=null, devAberta=null;
 function renderProg(){
   const hoje=diaDeHoje();
   let comp=0;for(let d=1;d<=N;d++)if(diaCompleto(d))comp++;
@@ -214,13 +221,84 @@ function renderDia(){
       +'</div>';
   }
   h+='<div class="preview" id="prev"></div>';
-  h+='<button class="btn" id="btnCopiar">Copiar check-in para o grupo</button><div class="copied" id="copied"></div>';
+  h+='<button class="btn" id="btnCopiar">Copiar check-in para o grupo</button><div class="copied" id="copied"></div>'
+    +'<button class="btn secondary" id="btnDev" style="margin-top:4px">Ver devolutiva do dia</button><div id="dev">'+(devAberta===d?devolutiva(d):'')+'</div>';
   $('dia').innerHTML=h;
   $('prev').textContent=linha(d);
 }
 
+
+const DICAS={
+  s1:'Carboidrato nas pontas do dia: monte o café da manhã e o jantar com ovos, proteína e vegetais, e deixe pão, arroz e massa para o almoço.',
+  s2:'Na próxima refeição, comece pela salada ou pelos vegetais, siga com a proteína e deixe o carboidrato por último.',
+  s3:'Deixe uma opção sem açúcar e sem álcool à mão para quando a vontade aparecer, como água com gás, chá ou uma fruta.',
+  s4:'Deixe a proteína do café da manhã pronta na noite anterior, como ovos, iogurte natural ou queijo.',
+  s5:'Antecipe o jantar para completar as 12 horas até a primeira refeição do dia seguinte.',
+  e1:'Deixe o espaço da prancha ao lado da cama e faça assim que levantar, antes de qualquer tela.',
+  e2:'Se o dia aperta, divida a caminhada em duas partes e encaixe uma depois do almoço.',
+  r1:'Programe a respiração logo depois do isométrico, sentado, com um cronômetro no celular.',
+  r2:'Deixe o celular carregando longe da cama, para só pegá-lo depois da rotina da manhã.',
+  r3:'Coloque um alarme 1 hora antes de deitar para desligar as telas.'
+};
+const FRASES=[
+  'Começar é a parte mais difícil, e você começou.',
+  'O segundo dia mostra que o hábito já tem espaço na sua rotina.',
+  'No terceiro dia o corpo já reconhece o ritmo.',
+  'A partir daqui o plano aperta um pouco, e você já está preparado.',
+  'Metade do caminho feita. Olhe seu balanço e veja o que já mudou.',
+  'A constância de hoje vale mais que a perfeição de um dia só.',
+  'Sete dias de cuidado com o cérebro já deixam marca.',
+  'Reta final: a carga sobe e o resultado também.',
+  'Falta um dia. Faça dele o melhor do projeto.',
+  'Projeto concluído. Escolha o que você leva para a vida.'
+];
+function sequencia(d){let c=0;for(let i=d;i>=1;i--){if(diaCompleto(i))c++;else break;}return c;}
+function devolutiva(d){
+  const x=dd(d),it=itens(d);
+  const marcados=Object.keys(x.it).filter(k=>x.it[k]).length;
+  if(!marcados&&!Object.keys(x.nt).length)return '<div class="dev"><h3>Devolutiva do dia '+d+'</h3><p>Marque o que você fez hoje e as notas do dia. Depois toque aqui de novo para ver a sua devolutiva.</p></div>';
+  const eixos={S:'Saúde metabólica',E:'Estímulo físico',R:'Regulação emocional'};
+  const ok=['S','E','R'].filter(e=>eixoOk(d,e)),falta=['S','E','R'].filter(e=>!eixoOk(d,e));
+  let h='<div class="dev"><h3>Devolutiva do dia '+d+'</h3>';
+  if(ok.length===3){
+    const seq=sequencia(d);let comp=0;for(let i=1;i<=N;i++)if(diaCompleto(i))comp++;
+    h+='<p><b>Dia completo.</b> Você entregou os três eixos hoje'+(seq>1?(', e já são '+seq+' dias completos seguidos'):'')+'. Você soma '+comp+' de '+META+' dias completos da meta.</p>';
+  }else if(ok.length>0){
+    h+='<p><b>Dia quase completo.</b> Você cumpriu '+(ok.length===1?'o eixo ':'os eixos ')+ok.map(e=>eixos[e]).join(' e ')+'. '+(falta.length===1?'Faltou o eixo '+eixos[falta[0]]+', e ele é o foco de amanhã.':'Faltaram os eixos '+falta.map(e=>eixos[e]).join(' e ')+', e eles são o foco de amanhã.')+'</p>';
+  }else{
+    h+='<p><b>Hoje o dia ficou aberto.</b> Isso acontece. A regra do projeto é retomar amanhã, sem compensar o que ficou para trás.</p>';
+  }
+  // dicas do que falta
+  const faltam=[];['S','E','R'].forEach(e=>it[e].forEach(([k])=>{if(!x.it[k])faltam.push(k);}));
+  if(faltam.length){
+    h+='<p><b>Para fazer melhor amanhã</b></p><ul>';
+    faltam.slice(0,3).forEach(k=>{h+='<li>'+DICAS[k]+'</li>';});
+    if(faltam.length>3)h+='<li>'+(faltam.length-3===1?'Ainda há 1 item pendente no dia.':'Ainda há '+(faltam.length-3)+' itens pendentes no dia.')+' Escolha um por vez e comece pelo mais fácil.</li>';
+    h+='</ul>';
+  }
+  // notas
+  const n=x.nt,obs=[];
+  if((n.sq!==undefined&&n.sq<=4)||(x.sono!==''&&+x.sono<6))obs.push('Sono curto ou de baixa qualidade. Proteja o horário de deitar hoje, com telas desligadas 1 hora antes e sem cafeína depois das 14h. Dormir melhor puxa energia, humor e foco no dia seguinte.');
+  if(n.en!==undefined&&n.en<=4)obs.push('Energia baixa hoje. Amanhã, priorize proteína no café da manhã e a caminhada ao ar livre.');
+  if(n.fo!==undefined&&n.fo<=4)obs.push('Foco baixo hoje. Tente a caminhada cedo e fique sem tela na primeira hora do dia.');
+  if(n.hu!==undefined&&n.hu<=4)obs.push('Humor baixo hoje. Procure uma conversa de qualidade amanhã. Se essa sensação persistir por vários dias, fale com o Dr. Lucas.');
+  if(n.en!==undefined&&n.hu!==undefined&&n.en>=7&&n.hu>=7)obs.push('Energia e humor em alta. É um bom sinal de que a rotina está funcionando para você.');
+  const d1=S.dias[1];
+  if(d>1&&d1&&d1.nt.en!==undefined&&n.en!==undefined&&n.en>d1.nt.en)obs.push('Sua energia subiu de '+d1.nt.en+' no dia 1 para '+n.en+' hoje.');
+  if(d>1&&d1&&d1.nt.fo!==undefined&&n.fo!==undefined&&n.fo>d1.nt.fo)obs.push('Seu foco subiu de '+d1.nt.fo+' no dia 1 para '+n.fo+' hoje.');
+  if(obs.length){h+='<p><b>O que o seu dia mostra</b></p><ul>';obs.slice(0,3).forEach(o=>{h+='<li>'+o+'</li>';});h+='</ul>';}
+  if([1,5,10].includes(d)&&!(x.bal.peso||x.bal.cintura||x.bal.pa))h+='<p>Hoje é dia de balanço: preencha peso, cintura e pressão arterial acima.</p>';
+  if(d<N){
+    h+='<div class="amanha"><b>Amanhã, dia '+(d+1)+(fase(d+1)!==fase(d)?' (começa a fase '+fase(d+1)+')':'')+':</b> isométrico de '+iso(d+1)+' s cada, respiração de '+fmtResp(d+1)+(tecnicaCurta(d+1)!==tecnicaCurta(d)?' com '+tecnicaCurta(d+1):'')+(d+1>=8&&d<8?' e caminhada de 40 min':'')+'.</div>';
+  }else{
+    h+='<div class="amanha"><b>Fechamento:</b> compare o balanço do dia 10 com o do dia 1 e escolha o que você mantém na sua rotina depois do projeto.</div>';
+  }
+  h+='<div class="fecho">'+FRASES[d-1]+'</div></div>';
+  return h;
+}
+
 function refresh(){renderProg();renderDia();}
-function setAtual(d){atual=d;S.atual=d;save();refresh();}
+function setAtual(d){atual=d;devAberta=null;S.atual=d;save();refresh();}
 
 document.addEventListener('click',e=>{
   const chip=e.target.closest('.chip');if(chip){setAtual(+chip.dataset.d);return;}
@@ -232,6 +310,7 @@ document.addEventListener('click',e=>{
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done));}else fallback(txt,done);
     return;
   }
+  if(e.target.id==='btnDev'){devAberta=atual;renderDia();const el=$('dev');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'});return;}
   if(e.target.id==='btnPlacar'){montarPlacar();}
 });
 function fallback(txt,done){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(_){}document.body.removeChild(t);}
