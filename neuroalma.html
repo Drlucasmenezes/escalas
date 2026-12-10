@@ -158,7 +158,7 @@ function itens(d){
     ['e2','Caminhada de '+(d>=8?40:30)+' minutos']
   ];
   const r=[
-    ['r1','Respiração consciente por '+fmtResp(d)+' ('+tecnicaCurta(d)+')'],
+    ['r1','Respiração consciente: total de '+fmtResp(d)+' no dia ('+tecnicaCurta(d)+'), podendo dividir em blocos'],
     ['r2','Celular só depois de sair da cama, fazer o isométrico, lavar o rosto e escovar os dentes'],
     ['r3','Telas desligadas 1 hora antes de deitar, com horário fixo para dormir'],
     ['r4','Leitura do meu livro novo: '+pagLeitura(d)+' páginas, no horário que couber']
@@ -197,7 +197,7 @@ function renderDia(){
   let h='<h2>Dia '+d+'<span class="fase">'+fase(d)+'</span></h2>';
   if(hoje===null)h+='<div class="hint" style="margin:0 0 8px">O projeto começa em '+S.inicio.split('-').reverse().join('/')+'. Você já pode ver as metas de cada dia.</div>';
   h+='<div class="meta"><div><b>Isométrico ao acordar:</b> prancha e cadeirinha, <b>'+iso(d)+' s</b> cada</div>'
-    +'<div><b>Respiração:</b> <b>'+fmtResp(d)+'</b>, '+tecnica(d)+'</div>'
+    +'<div><b>Respiração:</b> total do dia de <b>'+fmtResp(d)+'</b>, em 1 a 3 blocos (manhã, tarde e antes de deitar). '+tecnica(d)+'</div>'
     +'<div><b>Caminhada:</b> '+(d>=8?40:30)+' min</div>'
     +'<div><b>Leitura:</b> '+pagLeitura(d)+' páginas de um livro novo, no horário que couber</div>'
     +'<div style="font-style:italic;color:var(--bronze-dark);margin-top:6px">Pequenos passos diários sustentam a evolução.</div></div>';
@@ -240,7 +240,7 @@ const DICAS={
   s5:'Antecipe o jantar para completar as 12 horas até a primeira refeição do dia seguinte.',
   e1:'Deixe o espaço da prancha ao lado da cama e faça assim que levantar, antes de qualquer tela.',
   e2:'Se o dia aperta, divida a caminhada em duas partes e encaixe uma depois do almoço.',
-  r1:'Programe a respiração logo depois do isométrico, sentado, com um cronômetro no celular.',
+  r1:'Divida o total da respiração em blocos: um logo depois do isométrico, outro à tarde e outro antes de deitar, sentado e com cronômetro no celular.',
   r2:'Deixe o celular carregando longe da cama, para só pegá-lo depois da rotina da manhã.',
   r3:'Coloque um alarme 1 hora antes de deitar para desligar as telas.',
   r4:'Deixe o livro à vista, na mesa de cabeceira ou na bolsa, e leia as páginas do dia em qualquer pausa.'
@@ -294,7 +294,7 @@ function devolutiva(d){
   if(obs.length){h+='<p><b>O que o seu dia mostra</b></p><ul>';obs.slice(0,3).forEach(o=>{h+='<li>'+o+'</li>';});h+='</ul>';}
   if([1,5,10].includes(d)&&!(x.bal.peso||x.bal.cintura||x.bal.pa))h+='<p>Hoje é dia de balanço: preencha peso, cintura e pressão arterial acima.</p>';
   if(d<N){
-    h+='<div class="amanha"><b>Amanhã, dia '+(d+1)+(fase(d+1)!==fase(d)?' (começa a fase '+fase(d+1)+')':'')+':</b> isométrico de '+iso(d+1)+' s cada, respiração de '+fmtResp(d+1)+(tecnicaCurta(d+1)!==tecnicaCurta(d)?' com '+tecnicaCurta(d+1):'')+(d+1>=8&&d<8?', caminhada de 40 min':'')+' e leitura de '+pagLeitura(d+1)+' páginas.</div>';
+    h+='<div class="amanha"><b>Amanhã, dia '+(d+1)+(fase(d+1)!==fase(d)?' (começa a fase '+fase(d+1)+')':'')+':</b> isométrico de '+iso(d+1)+' s cada, respiração de '+fmtResp(d+1)+' no total do dia'+(tecnicaCurta(d+1)!==tecnicaCurta(d)?' com '+tecnicaCurta(d+1):'')+(d+1>=8&&d<8?', caminhada de 40 min':'')+' e leitura de '+pagLeitura(d+1)+' páginas.</div>';
   }else{
     h+='<div class="amanha"><b>Fechamento:</b> compare o balanço do dia 10 com o do dia 1 e escolha o que você mantém na sua rotina depois do projeto.</div>';
   }
