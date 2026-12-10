@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Projeto NeuroAlma · 10 dias</title>
+<style>
+  :root{
+    --bg:#EFE7DA; --bronze:#9A7B4F; --bronze-dark:#6E5636; --bronze-med:#8B6F47;
+    --linha:#C9B79A; --cinza:#4A4A4A; --cinza-claro:#8A8072; --cream:#F7F2EA;
+    --card:#FBF8F2; --ok:#4F7A4A; --ok-bg:#E6EFE1; --no:#8B3A3A;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#2A2A2A;line-height:1.5;padding:0 0 40px;}
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px;}
+  header{text-align:center;padding:26px 16px 14px;}
+  .brand{font-weight:700;color:var(--bronze-dark);font-size:15px;letter-spacing:.5px;}
+  .brand-sub{color:var(--bronze-med);font-size:11px;letter-spacing:1px;margin-top:2px;}
+  .diamond{display:inline-block;margin:10px 0 6px;color:var(--bronze-med);font-size:13px;letter-spacing:3px;}
+  h1{font-size:24px;color:var(--bronze-dark);margin:6px 0 2px;font-family:Georgia,'Times New Roman',serif;}
+  .subtitle{color:var(--cinza);font-size:13px;margin-bottom:4px;}
+  .rule{height:1px;background:var(--bronze);opacity:.5;max-width:180px;margin:10px auto 0;}
+  .card{background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin:14px 0;}
+  .card h2{margin:0 0 8px;font-size:16px;color:var(--bronze-dark);font-family:Georgia,'Times New Roman',serif;}
+  .fields{display:flex;gap:10px;flex-wrap:wrap;}
+  .field{flex:1;min-width:140px;}
+  .field label{display:block;font-size:12px;color:var(--cinza-claro);margin-bottom:4px;font-weight:600;}
+  .field input,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--linha);border-radius:9px;font-size:15px;background:#fff;font-family:inherit;}
+  textarea{min-height:110px;resize:vertical;font-size:13px !important;}
+  .bar{height:10px;background:#E4D9C6;border-radius:6px;overflow:hidden;margin:8px 0 4px;}
+  .bar i{display:block;height:100%;background:var(--bronze);width:0;transition:width .3s;}
+  .prog-txt{font-size:13px;color:var(--cinza);}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+  .chip{flex:1;min-width:46px;text-align:center;padding:8px 0;border:1.5px solid var(--linha);border-radius:9px;background:#fff;font-size:13px;font-weight:700;color:var(--cinza);cursor:pointer;user-select:none;}
+  .chip small{display:block;font-weight:500;font-size:10px;color:var(--cinza-claro);}
+  .chip.sel{border-color:var(--bronze);background:var(--cream);color:var(--bronze-dark);box-shadow:0 0 0 2px rgba(154,123,79,.25);}
+  .chip.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);}
+  .chip.part{border-style:dashed;border-color:var(--bronze);}
+  .chip.hoje small{color:var(--bronze-dark);font-weight:700;}
+  .fase{display:inline-block;background:var(--cream);border:1px solid var(--bronze);color:var(--bronze-dark);font-size:12px;font-weight:700;border-radius:14px;padding:3px 11px;margin-left:6px;vertical-align:middle;}
+  .meta{background:#fff;border:1px dashed var(--bronze);border-radius:10px;padding:11px 14px;font-size:13.5px;margin:6px 0 4px;}
+  .meta b{color:var(--bronze-dark);}
+  .meta div{margin:3px 0;}
+  .eixo{margin:16px 0 4px;display:flex;align-items:center;justify-content:space-between;}
+  .eixo b{color:var(--bronze-dark);font-size:14px;}
+  .badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;background:#EFE4E4;color:var(--no);}
+  .badge.ok{background:var(--ok-bg);color:var(--ok);}
+  .opt{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border:1.5px solid var(--linha);border-radius:9px;cursor:pointer;background:#fff;font-size:14px;margin:7px 0;user-select:none;transition:all .15s;}
+  .opt:active{transform:scale(.99);}
+  .opt .box{width:21px;height:21px;border-radius:6px;border:2px solid var(--linha);flex-shrink:0;position:relative;margin-top:1px;}
+  .opt.on{border-color:var(--bronze);background:var(--cream);}
+  .opt.on .box{background:var(--bronze);border-color:var(--bronze);}
+  .opt.on .box::after{content:'';position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);}
+  .opt.bonus{border-style:dashed;}
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;margin:6px 0 12px;}
+  .scale button{min-width:0;padding:9px 0;border:1.5px solid var(--linha);border-radius:8px;background:#fff;font-size:14px;font-weight:700;color:var(--cinza);cursor:pointer;font-family:inherit;}
+  .scale button.on{background:var(--bronze);border-color:var(--bronze);color:#fff;}
+  .lbl{font-size:13px;font-weight:700;color:var(--bronze-dark);margin-top:8px;}
+  .btn{display:block;width:100%;padding:15px;background:var(--bronze);color:#fff;border:none;border-radius:11px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;font-family:inherit;}
+  .btn:active{background:var(--bronze-dark);}
+  .btn.secondary{background:#fff;color:var(--bronze-dark);border:1.5px solid var(--bronze);}
+  .preview{background:#fff;border:1px dashed var(--bronze);border-radius:10px;padding:12px;margin-top:12px;font-size:13px;font-family:'Courier New',monospace;color:#333;word-break:break-word;}
+  .copied{color:var(--bronze-dark);font-weight:700;text-align:center;margin-top:8px;font-size:13px;height:18px;}
+  .tbl-wrap{overflow-x:auto;margin-top:12px;}
+  table{border-collapse:collapse;font-size:12.5px;min-width:100%;}
+  th,td{border:1px solid var(--linha);padding:6px 7px;text-align:center;white-space:nowrap;background:#fff;}
+  th{background:var(--cream);color:var(--bronze-dark);}
+  td.nm{text-align:left;font-weight:700;color:var(--bronze-dark);}
+  td.c3{background:var(--ok-bg);color:var(--ok);font-weight:700;}
+  td.c2,td.c1{background:#F6EEDD;}
+  td.c0{background:#F3E6E6;color:var(--no);}
+  .hint{font-size:12px;color:var(--cinza-claro);margin-top:6px;}
+  footer{text-align:center;margin-top:26px;padding-top:16px;border-top:1px solid var(--linha);color:var(--cinza-claro);font-size:11px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">DR. LUCAS MENEZES</div>
+    <div class="brand-sub">SAÚDE MENTAL · @drlucasmenezess</div>
+    <div class="diamond">◆◆◆</div>
+    <h1>Projeto NeuroAlma</h1>
+    <div class="subtitle">10 dias · método SER: Saúde metabólica, Estímulo físico, Regulação emocional</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="card">
+    <div class="fields">
+      <div class="field"><label>Seu nome</label><input type="text" id="nome" placeholder="Ex.: Lucas"></div>
+      <div class="field"><label>Início do projeto</label><input type="date" id="inicio"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Seu progresso</h2>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="prog-txt" id="progtxt"></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="card" id="dia"></div>
+
+  <div class="card">
+    <h2>Placar do grupo</h2>
+    <div class="hint" style="margin:0 0 8px">Copie as mensagens de check-in do grupo do WhatsApp e cole aqui. O placar é montado neste aparelho, sem enviar nada para lugar nenhum.</div>
+    <textarea id="colado" placeholder="[10/12/2026 21:50] Lucas: Dia 1 | S ✅ E ✅ R ❌ | Energia 7 Humor 8 Foco 6 | Sono 7h, qualidade 6"></textarea>
+    <button class="btn secondary" id="btnPlacar">Montar placar</button>
+    <div class="tbl-wrap" id="placar"></div>
+  </div>
+
+  <footer>
+    Projeto NeuroAlma · Dr. Lucas Menezes · Alma Clinic<br>
+    Seus marcadores ficam salvos somente neste aparelho e navegador. Não limpe os dados do navegador durante o projeto.
+  </footer>
+</div>
+
+<script>
+const KEY='neuroalma_v1', KEY_COLADO='neuroalma_colado_v1';
+const N=10, META=8;
+const $=id=>document.getElementById(id);
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{nome:'',inicio:'2026-12-14',dias:{},atual:null};
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+
+function hojeISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function diffDias(a,b){const pa=a.split('-').map(Number),pb=b.split('-').map(Number);return Math.round((Date.UTC(pb[0],pb[1]-1,pb[2])-Date.UTC(pa[0],pa[1]-1,pa[2]))/864e5);}
+function diaDeHoje(){const df=diffDias(S.inicio,hojeISO());return df<0?null:Math.min(N,df+1);}
+
+function fase(d){return d<=3?'Base':d<=7?'Constância':'Intensificação';}
+function iso(d){return 30+10*(d-1);}
+function respMin(d){return 1+0.5*(d-1);}
+function fmtResp(d){const m=respMin(d),mm=Math.floor(m),ss=Math.round((m-mm)*60);return mm+' min'+(ss?(' '+ss+' s'):'');}
+function tecnica(d){
+  if(d<=3)return 'respiração diafragmática lenta: inspire pelo nariz por 4 s e solte por 6 s';
+  if(d<=7)return 'suspiro fisiológico: duas inspirações curtas pelo nariz e uma expiração longa pela boca';
+  return 'respiração em caixa: inspire 4 s, segure 4 s, solte 4 s, segure 4 s';
+}
+function tecnicaCurta(d){return d<=3?'respiração diafragmática lenta':d<=7?'suspiro fisiológico':'respiração em caixa';}
+
+function itens(d){
+  const s=[
+    ['s1','Carboidrato mínimo no café da manhã e no jantar'],
+    ['s2','Nunca comecei a refeição pelo carboidrato nem matei a fome com ele'],
+    ['s3','Sem bebida açucarada, álcool e ultraprocessados']
+  ];
+  if(d>=4)s.push(['s4','Café da manhã com proteína']);
+  if(d>=8)s.push(['s5','12 horas entre a última refeição da noite e a primeira de hoje']);
+  const e=[
+    ['e1','Isométrico ao acordar: prancha e cadeirinha, '+iso(d)+' s cada'],
+    ['e2','Caminhada de '+(d>=8?40:30)+' minutos']
+  ];
+  const r=[
+    ['r1','Respiração consciente por '+fmtResp(d)+' ('+tecnicaCurta(d)+')'],
+    ['r2','Celular só depois de sair da cama, fazer o isométrico, lavar o rosto e escovar os dentes'],
+    ['r3','Telas desligadas 1 hora antes de deitar, com horário fixo para dormir']
+  ];
+  return {S:s,E:e,R:r};
+}
+const BONUS=[['b1','Luz natural por 10 minutos ao acordar'],['b2','Uma conversa de qualidade, sem tela'],['b3','Escrevi a prioridade de amanhã']];
+
+function dd(d){if(!S.dias[d])S.dias[d]={it:{},nt:{},sono:'',bal:{}};return S.dias[d];}
+function eixoOk(d,eixo){const x=S.dias[d];if(!x)return false;return itens(d)[eixo].every(([k])=>x.it[k]);}
+function diaCompleto(d){return eixoOk(d,'S')&&eixoOk(d,'E')&&eixoOk(d,'R');}
+function diaParcial(d){const x=S.dias[d];if(!x)return false;return Object.values(x.it).some(Boolean)||Object.keys(x.nt).length>0;}
+function linha(d){
+  const x=dd(d);const ok=e=>eixoOk(d,e)?'✅':'❌';const nt=k=>x.nt[k]!==undefined?x.nt[k]:'–';
+  return 'Dia '+d+' | S '+ok('S')+' E '+ok('E')+' R '+ok('R')+' | Energia '+nt('en')+' Humor '+nt('hu')+' Foco '+nt('fo')+' | Sono '+(x.sono!==''?x.sono:'–')+'h, qualidade '+nt('sq');
+}
+
+let atual=null;
+function renderProg(){
+  const hoje=diaDeHoje();
+  let comp=0;for(let d=1;d<=N;d++)if(diaCompleto(d))comp++;
+  $('barfill').style.width=Math.min(100,comp/META*100)+'%';
+  const falta=Math.max(0,META-comp);
+  $('progtxt').textContent=comp+' de '+N+' dias completos. Meta: '+META+' dias completos'+(falta?(' (faltam '+falta+').'):' (meta atingida!).');
+  let h='';
+  for(let d=1;d<=N;d++){
+    const cls=['chip'];if(d===atual)cls.push('sel');if(diaCompleto(d))cls.push('done');else if(diaParcial(d))cls.push('part');if(d===hoje)cls.push('hoje');
+    h+='<div class="'+cls.join(' ')+'" data-d="'+d+'">'+d+'<small>'+(d===hoje?'hoje':diaCompleto(d)?'✓':'')+'</small></div>';
+  }
+  $('chips').innerHTML=h;
+}
+
+function renderDia(){
+  const d=atual,x=dd(d),it=itens(d);
+  const hoje=diaDeHoje();
+  let h='<h2>Dia '+d+'<span class="fase">'+fase(d)+'</span></h2>';
+  if(hoje===null)h+='<div class="hint" style="margin:0 0 8px">O projeto começa em '+S.inicio.split('-').reverse().join('/')+'. Você já pode ver as metas de cada dia.</div>';
+  h+='<div class="meta"><div><b>Isométrico ao acordar:</b> prancha e cadeirinha, <b>'+iso(d)+' s</b> cada</div>'
+    +'<div><b>Respiração:</b> <b>'+fmtResp(d)+'</b>, '+tecnica(d)+'</div>'
+    +'<div><b>Caminhada:</b> '+(d>=8?40:30)+' min</div></div>';
+  const nomes={S:'S · Saúde metabólica',E:'E · Estímulo físico',R:'R · Regulação emocional'};
+  ['S','E','R'].forEach(e=>{
+    const ok=eixoOk(d,e);
+    h+='<div class="eixo"><b>'+nomes[e]+'</b><span class="badge'+(ok?' ok':'')+'">'+(ok?'cumprido':'pendente')+'</span></div>';
+    it[e].forEach(([k,t])=>{h+='<div class="opt'+(x.it[k]?' on':'')+'" data-k="'+k+'"><span class="box"></span><span>'+t+'</span></div>';});
+  });
+  h+='<div class="eixo"><b>Bônus (sem pontuar)</b></div>';
+  BONUS.forEach(([k,t])=>{h+='<div class="opt bonus'+(x.it[k]?' on':'')+'" data-k="'+k+'"><span class="box"></span><span>'+t+'</span></div>';});
+  h+='<div class="eixo"><b>Como foi o dia (0 a 10)</b></div>';
+  [['en','Energia'],['hu','Humor'],['fo','Foco'],['sq','Qualidade do sono']].forEach(([k,t])=>{
+    h+='<div class="lbl">'+t+'</div><div class="scale" data-nt="'+k+'">';
+    for(let i=0;i<=10;i++)h+='<button data-v="'+i+'" class="'+(x.nt[k]===i?'on':'')+'">'+i+'</button>';
+    h+='</div>';
+  });
+  h+='<div class="fields"><div class="field"><label>Horas de sono na noite passada</label><input type="number" step="0.5" min="0" max="14" id="sono" value="'+x.sono+'" placeholder="Ex.: 7"></div></div>';
+  if([1,5,10].includes(d)){
+    h+='<div class="eixo"><b>Balanço do dia '+d+'</b></div><div class="fields">'
+      +'<div class="field"><label>Peso (kg)</label><input type="text" inputmode="decimal" data-bal="peso" value="'+(x.bal.peso||'')+'"></div>'
+      +'<div class="field"><label>Cintura (cm)</label><input type="text" inputmode="decimal" data-bal="cintura" value="'+(x.bal.cintura||'')+'"></div>'
+      +'<div class="field"><label>Pressão arterial</label><input type="text" data-bal="pa" placeholder="120/80" value="'+(x.bal.pa||'')+'"></div>'
+      +(d!==5?'<div class="field"><label>Escore SER</label><input type="text" data-bal="ser" value="'+(x.bal.ser||'')+'"></div>':'')
+      +'</div>';
+  }
+  h+='<div class="preview" id="prev"></div>';
+  h+='<button class="btn" id="btnCopiar">Copiar check-in para o grupo</button><div class="copied" id="copied"></div>';
+  $('dia').innerHTML=h;
+  $('prev').textContent=linha(d);
+}
+
+function refresh(){renderProg();renderDia();}
+function setAtual(d){atual=d;S.atual=d;save();refresh();}
+
+document.addEventListener('click',e=>{
+  const chip=e.target.closest('.chip');if(chip){setAtual(+chip.dataset.d);return;}
+  const opt=e.target.closest('.opt');if(opt){const x=dd(atual);x.it[opt.dataset.k]=!x.it[opt.dataset.k];save();const sc=window.scrollY;refresh();window.scrollTo(0,sc);return;}
+  const b=e.target.closest('.scale button');if(b){const k=b.parentElement.dataset.nt;const x=dd(atual);x.nt[k]=+b.dataset.v;save();const sc=window.scrollY;refresh();window.scrollTo(0,sc);return;}
+  if(e.target.id==='btnCopiar'){
+    const txt=linha(atual);
+    const done=()=>{$('copied').textContent='Copiado. Cole no grupo.';setTimeout(()=>{if($('copied'))$('copied').textContent='';},2500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done));}else fallback(txt,done);
+    return;
+  }
+  if(e.target.id==='btnPlacar'){montarPlacar();}
+});
+function fallback(txt,done){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(_){}document.body.removeChild(t);}
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='sono'){dd(atual).sono=t.value;save();$('prev').textContent=linha(atual);return;}
+  if(t.dataset&&t.dataset.bal){dd(atual).bal[t.dataset.bal]=t.value;save();return;}
+  if(t.id==='nome'){S.nome=t.value;save();return;}
+  if(t.id==='inicio'){S.inicio=t.value||'2026-12-14';save();atual=diaDeHoje()||1;S.atual=atual;save();refresh();return;}
+  if(t.id==='colado'){localStorage.setItem(KEY_COLADO,t.value);return;}
+});
+
+function montarPlacar(){
+  const txt=$('colado').value;
+  const re=/(?:^|\n)[ \t]*(?:\[[^\]\n]*\][ \t]*)?(?:([^:|\n\]]{1,40}?):[ \t]*)?Dia[ \t]*(\d{1,2})[ \t]*\|[ \t]*S[ \t]*(✅|❌)[ \t]*E[ \t]*(✅|❌)[ \t]*R[ \t]*(✅|❌)(?:[ \t]*\|[ \t]*Energia[ \t]*(\d+)[ \t]*Humor[ \t]*(\d+)[ \t]*Foco[ \t]*(\d+))?/g;
+  const P={};let m;
+  while((m=re.exec(txt))){
+    const nome=(m[1]||S.nome||'Eu').trim(),d=+m[2];if(d<1||d>N)continue;
+    P[nome]=P[nome]||{};
+    P[nome][d]={e:[m[3],m[4],m[5]].filter(v=>v==='✅').length,en:m[6],hu:m[7],fo:m[8]};
+  }
+  const nomes=Object.keys(P);
+  if(!nomes.length){$('placar').innerHTML='<div class="hint">Nenhum check-in encontrado. Cole as linhas no formato: Dia 3 | S ✅ E ✅ R ❌ | Energia 7 Humor 8 Foco 6 | Sono 7h, qualidade 6</div>';return;}
+  let h='<table><tr><th>Nome</th>';
+  for(let d=1;d<=N;d++)h+='<th>'+d+'</th>';
+  h+='<th>Completos</th><th>Energia</th><th>Humor</th><th>Foco</th></tr>';
+  nomes.forEach(n=>{
+    let comp=0;h+='<tr><td class="nm">'+n.replace(/</g,'&lt;')+'</td>';
+    for(let d=1;d<=N;d++){const c=P[n][d];if(c){if(c.e===3)comp++;h+='<td class="c'+c.e+'">'+c.e+'/3</td>';}else h+='<td></td>';}
+    const com=Object.keys(P[n]).map(Number).filter(d=>P[n][d].en!==undefined).sort((a,b)=>a-b);
+    const fl=k=>com.length?(P[n][com[0]][k]+' → '+P[n][com[com.length-1]][k]):'';
+    h+='<td><b>'+comp+'</b></td><td>'+fl('en')+'</td><td>'+fl('hu')+'</td><td>'+fl('fo')+'</td></tr>';
+  });
+  h+='</table><div class="hint">Cada célula mostra quantos eixos foram cumpridos no dia. As colunas de energia, humor e foco mostram o primeiro e o último valor informado.</div>';
+  $('placar').innerHTML=h;
+}
+
+// init
+$('nome').value=S.nome||'';
+$('inicio').value=S.inicio;
+$('colado').value=localStorage.getItem(KEY_COLADO)||'';
+atual=diaDeHoje()||S.atual||1;
+refresh();
+</script>
+</body>
+</html>
