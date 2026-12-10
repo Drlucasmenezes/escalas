@@ -200,7 +200,8 @@ function renderDia(){
     +'<div><b>Respiração:</b> total do dia de <b>'+fmtResp(d)+'</b>, em 1 a 3 blocos (manhã, tarde e antes de deitar). '+tecnica(d)+'</div>'
     +'<div><b>Caminhada:</b> '+(d>=8?40:30)+' min</div>'
     +'<div><b>Leitura:</b> '+pagLeitura(d)+' páginas de um livro novo, no horário que couber</div>'
-    +'<div style="font-style:italic;color:var(--bronze-dark);margin-top:6px">Pequenos passos diários sustentam a evolução.</div></div>';
+    +'<div style="font-style:italic;color:var(--bronze-dark);margin-top:6px">Pequenos passos diários sustentam a evolução.</div></div>'
+    +'<button class="btn secondary" id="btnMsg" style="margin:0 0 6px">Copiar mensagem do dia para o grupo</button><div class="copied" id="copiedMsg"></div>';
   const nomes={S:'S · Saúde metabólica',E:'E · Estímulo físico',R:'R · Regulação emocional'};
   ['S','E','R'].forEach(e=>{
     const ok=eixoOk(d,e);
@@ -253,10 +254,16 @@ const FRASES=[
   'Metade do caminho feita. Olhe seu balanço e veja o que já mudou.',
   'A constância de hoje vale mais que a perfeição de um dia só.',
   'Sete dias de cuidado com o cérebro já deixam marca.',
-  'Reta final: a carga sobe e o resultado também.',
+  'Reta final: a carga sobe e o hábito se consolida.',
   'Falta um dia. Faça dele o melhor do projeto.',
   'Projeto concluído. Escolha o que você leva para a vida.'
 ];
+function msgDia(d){
+  const s3='S: carboidrato mínimo no café da manhã e no jantar; nunca começar a refeição pelo carboidrato; sem bebida açucarada, álcool e ultraprocessados'+(d>=4?'; café da manhã com proteína':'')+(d>=8?'; 12 horas entre a última refeição da noite e a primeira do dia':'')+'.';
+  const e='E: isométrico ao acordar, prancha e cadeirinha, '+iso(d)+' s cada; caminhada de '+(d>=8?40:30)+' min.';
+  const r='R: respiração, total do dia de '+fmtResp(d)+' (em 1 a 3 blocos), com '+tecnica(d)+'; celular só depois do isométrico, rosto e dentes; telas desligadas 1 hora antes de deitar; leitura de '+pagLeitura(d)+' páginas de um livro novo.';
+  return 'Bom dia, grupo! Projeto NeuroAlma, dia '+d+' de 10 ('+fase(d)+').\n\nMetas de hoje\n'+s3+'\n'+e+'\n'+r+'\n'+((d===1||d===5||d===10)?'\nHoje é dia de balanço: peso, cintura e pressão arterial, medidos sempre do mesmo jeito.\n':'')+'\n'+(d===10?'Último dia. Feche o projeto do jeito que começou: um passo de cada vez.':FRASES[d-1])+'\n\nÀ noite, check-in (troque ✅ por ❌ no eixo que não cumpriu):\nDia '+d+' | S ✅ E ✅ R ✅ | Energia _ Humor _ Foco _ | Sono _h, qualidade _';
+}
 function sequencia(d){let c=0;for(let i=d;i>=1;i--){if(diaCompleto(i))c++;else break;}return c;}
 function devolutiva(d){
   const x=dd(d),it=itens(d);
@@ -312,6 +319,12 @@ document.addEventListener('click',e=>{
   if(e.target.id==='btnCopiar'){
     const txt=linha(atual);
     const done=()=>{$('copied').textContent='Copiado. Cole no grupo.';setTimeout(()=>{if($('copied'))$('copied').textContent='';},2500);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done));}else fallback(txt,done);
+    return;
+  }
+  if(e.target.id==='btnMsg'){
+    const txt=msgDia(atual);
+    const done=()=>{$('copiedMsg').textContent='Mensagem do dia '+atual+' copiada. Cole no grupo.';setTimeout(()=>{if($('copiedMsg'))$('copiedMsg').textContent='';},2500);};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done));}else fallback(txt,done);
     return;
   }
