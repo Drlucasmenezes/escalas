@@ -126,7 +126,7 @@
 const KEY='neuroalma_v1', KEY_COLADO='neuroalma_colado_v1';
 const N=10, META=8;
 const $=id=>document.getElementById(id);
-let S=JSON.parse(localStorage.getItem(KEY)||'null')||{nome:'',inicio:'2026-12-14',dias:{},atual:null};
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{nome:'',inicio:'2026-12-11',dias:{},atual:null};
 function save(){localStorage.setItem(KEY,JSON.stringify(S));}
 
 function hojeISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -338,7 +338,7 @@ document.addEventListener('input',e=>{
   if(t.id==='sono'){dd(atual).sono=t.value;save();$('prev').textContent=linha(atual);return;}
   if(t.dataset&&t.dataset.bal){dd(atual).bal[t.dataset.bal]=t.value;save();return;}
   if(t.id==='nome'){S.nome=t.value;save();return;}
-  if(t.id==='inicio'){S.inicio=t.value||'2026-12-14';save();atual=diaDeHoje()||1;S.atual=atual;save();refresh();return;}
+  if(t.id==='inicio'){S.inicio=t.value||'2026-12-11';save();atual=diaDeHoje()||1;S.atual=atual;save();refresh();return;}
   if(t.id==='colado'){localStorage.setItem(KEY_COLADO,t.value);return;}
 });
 
