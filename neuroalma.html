@@ -154,7 +154,7 @@ function itens(d){
   if(d>=4)s.push(['s4','Café da manhã com proteína']);
   if(d>=8)s.push(['s5','12 horas entre a última refeição da noite e a primeira de hoje']);
   const e=[
-    ['e1','Isométrico ao acordar: prancha e cadeirinha, '+iso(d)+' s cada'],
+    ['e1','Isométrico ao acordar: prancha e agachamento isométrico na parede, '+iso(d)+' s cada'],
     ['e2','Caminhada de '+(d>=8?40:30)+' minutos']
   ];
   const r=[
@@ -196,7 +196,7 @@ function renderDia(){
   const hoje=diaDeHoje();
   let h='<h2>Dia '+d+'<span class="fase">'+fase(d)+'</span></h2>';
   if(hoje===null)h+='<div class="hint" style="margin:0 0 8px">O projeto começa em '+S.inicio.split('-').reverse().join('/')+'. Você já pode ver as metas de cada dia.</div>';
-  h+='<div class="meta"><div><b>Isométrico ao acordar:</b> prancha e cadeirinha, <b>'+iso(d)+' s</b> cada</div>'
+  h+='<div class="meta"><div><b>Isométrico ao acordar:</b> prancha e agachamento isométrico na parede, <b>'+iso(d)+' s</b> cada</div>'
     +'<div><b>Respiração:</b> total do dia de <b>'+fmtResp(d)+'</b>, em 1 a 3 blocos (manhã, tarde e antes de deitar). '+tecnica(d)+'</div>'
     +'<div><b>Caminhada:</b> '+(d>=8?40:30)+' min</div>'
     +'<div><b>Leitura:</b> '+pagLeitura(d)+' páginas de um livro novo, no horário que couber</div>'
@@ -260,7 +260,7 @@ const FRASES=[
 ];
 function msgDia(d){
   const s3='S: carboidrato mínimo no café da manhã e no jantar; nunca começar a refeição pelo carboidrato; sem bebida açucarada, álcool e ultraprocessados'+(d>=4?'; café da manhã com proteína':'')+(d>=8?'; 12 horas entre a última refeição da noite e a primeira do dia':'')+'.';
-  const e='E: isométrico ao acordar, prancha e cadeirinha, '+iso(d)+' s cada; caminhada de '+(d>=8?40:30)+' min.';
+  const e='E: isométrico ao acordar, prancha e agachamento isométrico na parede, '+iso(d)+' s cada; caminhada de '+(d>=8?40:30)+' min.';
   const r='R: respiração, total do dia de '+fmtResp(d)+' (em 1 a 3 blocos), com '+tecnica(d)+'; celular só depois do isométrico, rosto e dentes; telas desligadas 1 hora antes de deitar; leitura de '+pagLeitura(d)+' páginas de um livro novo.';
   return 'Bom dia, grupo! Projeto NeuroAlma, dia '+d+' de 10 ('+fase(d)+').\n\nMetas de hoje\n'+s3+'\n'+e+'\n'+r+'\n'+((d===1||d===5||d===10)?'\nHoje é dia de balanço: peso, cintura e pressão arterial, medidos sempre do mesmo jeito.\n':'')+'\n'+(d===10?'Último dia. Feche o projeto do jeito que começou: um passo de cada vez.':FRASES[d-1])+'\n\nÀ noite, check-in (troque ✅ por ❌ no eixo que não cumpriu):\nDia '+d+' | S ✅ E ✅ R ✅ | Energia _ Humor _ Foco _ | Sono _h, qualidade _';
 }
